@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Försäkringskalkylator</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Beräkningshjälp</p>
+          <h1>Försäkringskalkylator</h1>
+        </div>
+        <div class="topbar-actions">
+          <button class="ghost-button" id="seedButton" type="button">Exempel</button>
+          <button class="ghost-button danger" id="clearButton" type="button">Rensa</button>
+        </div>
+      </header>
+
+      <section class="workspace">
+        <form class="offer-form" id="offerForm">
+          <div class="panel-heading">
+            <h2>Lägg till erbjudande</h2>
+            <p>Mata in villkoren och spara varianten i jämförelsen.</p>
+          </div>
+
+          <label>
+            <span>Namn</span>
+            <input id="name" name="name" type="text" value="Försäkring A" autocomplete="off">
+          </label>
+
+          <div class="field-grid">
+            <label>
+              <span>Försäkringsbelopp</span>
+              <div class="money-input">
+                <input id="coverage" name="coverage" type="number" min="0" step="1000" value="120000">
+                <span>kr</span>
+              </div>
+            </label>
+            <label>
+              <span>Månadskostnad</span>
+              <div class="money-input">
+                <input id="monthly" name="monthly" type="number" min="0" step="10" value="199">
+                <span>kr</span>
+              </div>
+            </label>
+            <label>
+              <span>Fast självrisk</span>
+              <div class="money-input">
+                <input id="fixed" name="fixed" type="number" min="0" step="100" value="1500">
+                <span>kr</span>
+              </div>
+            </label>
+            <label>
+              <span>Rörlig självrisk</span>
+              <div class="money-input">
+                <input id="variable" name="variable" type="number" min="0" max="100" step="1" value="20">
+                <span>%</span>
+              </div>
+            </label>
+          </div>
+
+          <label>
+            <span>Färg</span>
+            <div class="swatches" id="swatches"></div>
+          </label>
+
+          <button class="primary-button" type="submit">Spara erbjudandet</button>
+        </form>
+
+        <section class="scenario-panel">
+          <div class="panel-heading">
+            <h2>Jämför skadekostnad</h2>
+            <p>Välj nivå och se vilka erbjudanden som är billigast eller dyrast.</p>
+          </div>
+
+          <label class="range-label">
+            <span>Skadekostnad</span>
+            <strong id="damageValue">60 000 kr</strong>
+          </label>
+          <input id="damage" type="range" min="0" max="240000" step="1000" value="60000">
+
+          <div class="mode-row" role="group" aria-label="Visningsläge">
+            <button class="mode-button active" id="claimMode" type="button">Bara skadan</button>
+            <button class="mode-button" id="totalMode" type="button">Skada + årspremie</button>
+          </div>
+
+          <div class="summary-strip">
+            <div>
+              <span>Billigast nu</span>
+              <strong id="bestNow">-</strong>
+            </div>
+            <div>
+              <span>Dyrast nu</span>
+              <strong id="worstNow">-</strong>
+            </div>
+            <div>
+              <span>Breakeven</span>
+              <strong id="breakevenNow">-</strong>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section class="chart-section">
+        <div class="section-heading">
+          <div>
+            <h2>Kostnadskurva</h2>
+            <p>Kurvan visar egen utläggskostnad över olika skadekostnader.</p>
+          </div>
+          <label class="compact-field">
+            <span>Max i graf</span>
+            <select id="chartMax">
+              <option value="120000">120 000 kr</option>
+              <option value="240000" selected>240 000 kr</option>
+              <option value="500000">500 000 kr</option>
+              <option value="1000000">1 000 000 kr</option>
+            </select>
+          </label>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="chart" width="1200" height="430" aria-label="Kostnadsgraf"></canvas>
+        </div>
+      </section>
+
+      <section class="results-section">
+        <div class="section-heading">
+          <div>
+            <h2>Sparade erbjudanden</h2>
+            <p id="offerCount">0 erbjudanden sparade</p>
+          </div>
+          <button class="ghost-button" id="exportButton" type="button">Exportera CSV</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Namn</th>
+                <th>Belopp</th>
+                <th>Årskostnad</th>
+                <th>Självrisk</th>
+                <th>Kostnad vid vald skada</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="offersTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="analysis-section">
+        <h2>Analys</h2>
+        <div id="analysis" class="analysis-grid"></div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
